@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Classified Case File Access</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        color: #0aff0a;
+        font-family: "Courier New", monospace;
+        overflow: hidden;
+    }
+
+    /* Intro overlay */
+    #intro {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        animation: fadeOut 2s ease forwards;
+        animation-delay: 5s;
+    }
+
+    @keyframes fadeOut {
+        to { opacity: 0; visibility: hidden; }
+    }
+
+    .typing {
+        border-right: 3px solid #0aff0a;
+        white-space: nowrap;
+        overflow: hidden;
+        width: 0;
+        animation: typing 3s steps(40, end) forwards,
+                   blink 0.7s infinite;
+    }
+
+    @keyframes typing {
+        to { width: 100%; }
+    }
+
+    @keyframes blink {
+        50% { border-color: transparent; }
+    }
+
+    /* Main content */
+    #main {
+        display: none;
+        padding: 40px;
+    }
+
+    .case {
+        border: 2px solid #0aff0a;
+        padding: 20px;
+        margin: 20px 0;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .case:hover {
+        background: #0aff0a22;
+    }
+
+    .locked {
+        color: #ff4444;
+        border-color: #ff4444;
+        cursor: not-allowed;
+    }
+
+    /* Loading redirect screen */
+    #loadingScreen {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: black;
+        color: #0aff0a;
+        font-size: 24px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .spinner {
+        margin-top: 20px;
+        width: 60px;
+        height: 60px;
+        border: 6px solid #0aff0a;
+        border-top: 6px solid transparent;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<!-- INTRO SCREEN -->
+<div id="intro">
+    <h1 style="color:#0aff0a; font-size: 32px;">CLASSIFIED ACCESS PORTAL</h1>
+    <p class="typing" id="typeText"></p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+    <h1>Case File Directory</h1>
+
+    <div class="case locked">Case 001 — REDACTED</div>
+    <div class="case locked">Case 002 — REDACTED</div>
+    <div class="case locked">Case 003 — REDACTED</div>
+
+    <div class="case" id="tylerCase">Case 004 — Tyler James Longly</div>
+</div>
+
+<!-- LOADING REDIRECT -->
+<div id="loadingScreen">
+    <div>Loading Case File...</div>
+    <div class="spinner"></div>
+</div>
+
+<script>
+/* Auto-typing intro text */
+const text = "USER: ████████████\nPASSWORD: **********";
+let i = 0;
+
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("typeText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 50);
+    }
+}
+
+typeEffect();
+
+/* Reveal main content after intro */
+setTimeout(() => {
+    document.getElementById("main").style.display = "block";
+}, 6000);
+
+/* Case click handler */
+document.getElementById("tylerCase").onclick = () => {
+    document.getElementById("loadingScreen").style.display = "flex";
+
+    setTimeout(() => {
+        window.location.href = "https://docs.google.com/presentation/d/12x0B0yYdK5UCqv6d0bxlJC7dmbEBffNsnNqYYf56eVs/edit?usp=sharing";
+    }, 3000);
+};
+</script>
+
+</body>
+</html>
